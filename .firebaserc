@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "maria-turzynska-portfolio-2023"
+  },
+  "targets": {
+    "maria-turzynska-portfolio-2023": {
+      "hosting": {
+        "portfolio-2026": [
+          "maria-turzynska-portfolio-2026"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
