@@ -15,7 +15,7 @@ import cats_2_21_2 from "../images/cats_2_21_2.png";
 import cats_2_21_3 from "../images/cats_2_21_3.png";
 import cats_2_21_4 from "../images/cats_2_21_4.png";
 import { Carousel } from "@mturzynskanj/ui-react-lib";
-/*comments*/
+/*comments 2*/
 
 const AboutMe = () => {
   return (
