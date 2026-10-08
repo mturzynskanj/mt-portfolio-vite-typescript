@@ -29,7 +29,7 @@ const SignIn: React.FC = () => {
       const userCredential = await signInWithEmailAndPassword(
         auth,
         state.email,
-        state.password
+        state.password,
       );
 
       if (userCredential.user) {

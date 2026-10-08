@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react"
-import { getAuth } from "firebase/auth"
+import { useEffect, useState } from "react";
+import { getAuth } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
-import { collection, getDocs, query, orderBy } from "firebase/firestore"
-import { db } from "../firebase/firebaseConfiguration"
-import { Link } from "react-router-dom"
+import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { db } from "../firebase/firebaseConfiguration";
+import { Link } from "react-router-dom";
 import { IProject, IProjectData } from "../types";
 
 const Profile = () => {
@@ -32,7 +32,7 @@ const Profile = () => {
           });
         });
         setProjects(projects);
-        console.log('what are projects ======> ', projects)
+        console.log("what are projects ======> ", projects);
         setLoading(false);
       } catch (e) {
         console.log("error is", e);
@@ -41,10 +41,7 @@ const Profile = () => {
     fetchListings();
   }, []);
   return (
-    <section
-      className="page"
-      style={{maxWidth: '500px'}}
-    >
+    <section className="page" style={{ maxWidth: "500px" }}>
       <h2 className="flexContainerSb">
         Profile
         <button type="button" onClick={onLogout}>
@@ -52,12 +49,11 @@ const Profile = () => {
         </button>
       </h2>
       <section>
-        
-        <p className="flexContainer" style={{marginTop: '100px'}}>
-          <div className='outlineBtn'>
+        <p className="flexContainer" style={{ marginTop: "100px" }}>
+          <div className="outlineBtn">
             <Link to="/editExistingProject">Edit Exising Projects</Link>
           </div>
-          <div className='outlineBtn'>
+          <div className="outlineBtn">
             <Link to="/addNewProject">Add New Project</Link>
           </div>
         </p>

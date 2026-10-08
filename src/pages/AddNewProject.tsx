@@ -99,13 +99,13 @@ const AddNewProject = () => {
             getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
               resolve(downloadURL);
             });
-          }
+          },
         );
       });
     };
 
     const imgUrls = await Promise.all(
-      [...formData.images].map((image) => storeImage(image))
+      [...formData.images].map((image) => storeImage(image)),
     ).catch(() => {
       toast.error("Image not uploaded");
       return [] as string[];

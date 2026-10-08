@@ -32,7 +32,7 @@ const SignUp = () => {
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         state.email,
-        state.password
+        state.password,
       );
       const user = userCredential.user;
       console.log("inside OnSubmit  user =======>", user);

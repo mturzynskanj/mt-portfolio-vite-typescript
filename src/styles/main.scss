@@ -5,197 +5,197 @@
 /* utilities   */
 
 .v-align * {
-    vertical-align: middle;
+  vertical-align: middle;
 }
 
 .mar-tb-15 {
-    margin: 15px 0;
+  margin: 15px 0;
 }
 
 .mar-b-10 {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .mar-l-30 {
-    margin-left: 30px;
+  margin-left: 30px;
 }
 
 *:before,
 *:after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 h3,
 h4,
 h5,
 h6 {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 .sml-txt {
-    @include fontSize(12);
-    line-height: 16px;
+  @include fontSize(12);
+  line-height: 16px;
 }
 
 .md-txt {
-    @include fontSize(18);
-    line-height: 20px;
+  @include fontSize(18);
+  line-height: 20px;
 }
 
 p {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 a:link,
 a:visited {
-    color: $txt-base-color;
-    text-decoration: none;
+  color: $txt-base-color;
+  text-decoration: none;
 }
 
 ul {
-    list-style: none;
+  list-style: none;
 }
 
 ul li ul {
-    padding-left: 30px;
+  padding-left: 30px;
 }
 
 .nav a.active span,
 .nav a:active span,
 .nav a:hover span {
-    color: $accent-color;
-    opacity: 1;
+  color: $accent-color;
+  opacity: 1;
 }
 
 html {
-    height: 100%;
-    font-size: 14px;
+  height: 100%;
+  font-size: 14px;
 }
 
 body {
-    @include fontSize(16);
-    color: $txt-base-color;
-    height: 100%;
-    font-family: "Helvetica Neue";
-    font-weight: 200;
-    line-height: 140%;
+  @include fontSize(16);
+  color: $txt-base-color;
+  height: 100%;
+  font-family: "Helvetica Neue";
+  font-weight: 200;
+  line-height: 140%;
 }
 
 .flex-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 .wrapper {
-    height: calc(100vh - 60px);
-    display: flex;
-    flex-direction: column;
+  height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
 }
 
 header {
-    background: $bkg-secondary;
-    .header-content {
-        max-width: 1120px;
-        margin: 0 auto;
-    }
+  background: $bkg-secondary;
+  .header-content {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
 
-    img {
-        max-width: 500px;
-        width: 30%;
-    }
+  img {
+    max-width: 500px;
+    width: 30%;
+  }
 }
 
 .main-content {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  flex: 1;
+  justify-content: space-between;
+
+  .page {
     flex: 1;
-    justify-content: space-between;
-
-    .page {
-        flex: 1;
-        margin: 0 auto;
-        box-sizing: border-box;
-        height: 95%;
-        overflow-y: auto;
-        &.home {
-            overflow: hidden;
-        }
+    margin: 0 auto;
+    box-sizing: border-box;
+    height: 95%;
+    overflow-y: auto;
+    &.home {
+      overflow: hidden;
     }
+  }
 
-    .resume {
-        background-color: #fff;
-        margin-top: 15px;
-        color: $txt-base-color;
-        strong {
-            background-color: $highlight-txt;
-            font-weight: bold;
-        }
+  .resume {
+    background-color: #fff;
+    margin-top: 15px;
+    color: $txt-base-color;
+    strong {
+      background-color: $highlight-txt;
+      font-weight: bold;
     }
+  }
 } // end of the main content
 
 /*home page spinning navigation  */
 
 .spinning-nav {
-    display: flex;
-    width: 100%;
+  display: flex;
+  width: 100%;
 
-    .icon-wrap a:first-child {
-        // @include border-radius($radius:50%);
-        // @include box-shadow(0, 0, 0px,15px,#b25747);
-        display: inline-block;
-        height: 180px;
-        line-height: 180px;
-        width: 180px;
-        // @include fontSize(60);
-    }
+  .icon-wrap a:first-child {
+    // @include border-radius($radius:50%);
+    // @include box-shadow(0, 0, 0px,15px,#b25747);
+    display: inline-block;
+    height: 180px;
+    line-height: 180px;
+    width: 180px;
+    // @include fontSize(60);
+  }
 }
 
 .resume {
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        color: #34495e;
-    }
-    h3 {
-        border-top: 1px solid $brd-color;
-        @include box-shadow(0, 2px, 0, 0, #ededed);
-        margin: 0.2em 0 0.2em;
-        padding: 1em 0 3px;
-        letter-spacing: 2px;
-    }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #34495e;
+  }
+  h3 {
+    border-top: 1px solid $brd-color;
+    @include box-shadow(0, 2px, 0, 0, #ededed);
+    margin: 0.2em 0 0.2em;
+    padding: 1em 0 3px;
+    letter-spacing: 2px;
+  }
 
-    h2 {
-        padding: 1em 0;
-        margin: 0;
-    }
+  h2 {
+    padding: 1em 0;
+    margin: 0;
+  }
 
-    .panel {
-        color: $txt-dark-color;
-        padding: 0 15px;
+  .panel {
+    color: $txt-dark-color;
+    padding: 0 15px;
 
-        p {
-            margin: 2px 0 2px 0;
-            line-height: 120%;
-            color: #333;
-            font-family: "Source Sans Pro", sans-serif;
-            font-size: 16px;
-        }
+    p {
+      margin: 2px 0 2px 0;
+      line-height: 120%;
+      color: #333;
+      font-family: "Source Sans Pro", sans-serif;
+      font-size: 16px;
     }
+  }
 
-    .panel.extra-spacing p {
-        margin-bottom: 6px;
-    }
+  .panel.extra-spacing p {
+    margin-bottom: 6px;
+  }
 } // end of resume
 
 ul.indented-list {
-    p {
-        margin-left: 30px;
-    }
+  p {
+    margin-left: 30px;
+  }
 }
 
 //special effects
@@ -211,253 +211,253 @@ ul.indented-list {
 // }
 
 @-webkit-keyframes spinAround {
-    from {
-        -webkit-transform: rotate(0deg);
-    }
-    to {
-        -webkit-transform: rotate(360deg);
-    }
+  from {
+    -webkit-transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(360deg);
+  }
 }
 
 @-moz-keyframes spinAround {
-    from {
-        -moz-transform: rotate(0deg);
-    }
-    to {
-        -moz-transform: rotate(360deg);
-    }
+  from {
+    -moz-transform: rotate(0deg);
+  }
+  to {
+    -moz-transform: rotate(360deg);
+  }
 }
 
 @keyframes spinAround {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .spinner-block:hover .effect-spin {
-    animation: spinAround 2s linear infinite;
-    -moz-animation: spinAround 2s linear infinite;
-    -webkit-animation: spinAround 2s linear infinite;
+  animation: spinAround 2s linear infinite;
+  -moz-animation: spinAround 2s linear infinite;
+  -webkit-animation: spinAround 2s linear infinite;
 }
 
 footer {
-    background: #669966;
-    display: flex;
-    flex-shrink: 0;
-    justify-content: center;
-    padding: 10px 0;
-    @include fontSize(13);
-    .fa {
-        @include fontSize(20);
-    }
+  background: #669966;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  padding: 10px 0;
+  @include fontSize(13);
+  .fa {
+    @include fontSize(20);
+  }
 
-    span {
-        a {
-            margin-left: 10px;
-        }
+  span {
+    a {
+      margin-left: 10px;
     }
+  }
 }
 
 @media screen and (min-width: 320px) {
-    body {
-        background-color: $bkg-base;
-    }
+  body {
+    background-color: $bkg-base;
+  }
 
-    h1 {
-        @include fontSize(16);
-        margin-bottom: 0.2em;
-        padding-bottom: 0.2em;
-    }
+  h1 {
+    @include fontSize(16);
+    margin-bottom: 0.2em;
+    padding-bottom: 0.2em;
+  }
 
-    h2 {
-        @include fontSize(14);
-        line-height: 100%;
-        margin: 10px 0;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        font-weight: 200;
-    }
+  h2 {
+    @include fontSize(14);
+    line-height: 100%;
+    margin: 10px 0;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 200;
+  }
 
-    .page {
-        padding: 0 20px;
-        @include fontSize(14);
-        line-break: 130%;
-        &.home {
-            overflow-y: auto;
+  .page {
+    padding: 0 20px;
+    @include fontSize(14);
+    line-break: 130%;
+    &.home {
+      overflow-y: auto;
+    }
+  }
+
+  strong,
+  .strong {
+    font-weight: 300;
+    letter-spacing: 2px;
+  }
+
+  .spinning-nav {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 25px;
+
+    .md-txt {
+      margin-top: 15px;
+      @include fontSize(14);
+    }
+  }
+
+  .spinning-nav > div {
+    height: 250px;
+    text-align: center;
+  }
+
+  ul.nav {
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+
+    li {
+      display: inline-block;
+      list-style: none;
+      @include fontSize(12);
+
+      i {
+        padding-right: 0.5em;
+      }
+
+      a {
+        display: block;
+        padding: 5px 5px;
+        text-decoration: none;
+
+        span {
+          opacity: 0;
+          padding: 0 6px;
+          @include transition;
+          @include fontSize(16);
         }
+      }
     }
-
-    strong,
-    .strong {
-        font-weight: 300;
-        letter-spacing: 2px;
-    }
-
-    .spinning-nav {
-        flex-direction: column;
-        align-items: center;
-        margin-top: 25px;
-
-        .md-txt {
-            margin-top: 15px;
-            @include fontSize(14);
-        }
-    }
-
-    .spinning-nav > div {
-        height: 250px;
-        text-align: center;
-    }
-
-    ul.nav {
-        display: flex;
-        flex-wrap: wrap;
-        padding-left: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.22);
-
-        li {
-            display: inline-block;
-            list-style: none;
-            @include fontSize(12);
-
-            i {
-                padding-right: 0.5em;
-            }
-
-            a {
-                display: block;
-                padding: 5px 5px;
-                text-decoration: none;
-
-                span {
-                    opacity: 0;
-                    padding: 0 6px;
-                    @include transition;
-                    @include fontSize(16);
-                }
-            }
-        }
-    }
+  }
 }
 
 @media screen and (min-width: 768px) {
-    h1 {
-        @include fontSize(18);
-        margin-bottom: 0.4em;
-        padding-bottom: 0.4em;
-    }
+  h1 {
+    @include fontSize(18);
+    margin-bottom: 0.4em;
+    padding-bottom: 0.4em;
+  }
 
-    h2 {
-        @include fontSize(16);
-        line-height: 100%;
-        margin: 20px 0;
-        letter-spacing: 5px;
-        text-transform: uppercase;
-        font-weight: 200;
-    }
+  h2 {
+    @include fontSize(16);
+    line-height: 100%;
+    margin: 20px 0;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 200;
+  }
 
-    .page {
-        @include fontSize(14);
-        line-break: 130%;
-    }
+  .page {
+    @include fontSize(14);
+    line-break: 130%;
+  }
 
-    ul.nav {
-        display: inline-block;
-        padding-left: 30px;
-        border: none;
-        max-width: 80%;
+  ul.nav {
+    display: inline-block;
+    padding-left: 30px;
+    border: none;
+    max-width: 80%;
 
-        li {
-            display: inline-block;
-            list-style: none;
+    li {
+      display: inline-block;
+      list-style: none;
 
-            i {
-                padding-right: 0.5em;
-            }
+      i {
+        padding-right: 0.5em;
+      }
 
-            a {
-                display: block;
-                padding: 5px 5px;
-                text-decoration: none;
+      a {
+        display: block;
+        padding: 5px 5px;
+        text-decoration: none;
 
-                span {
-                    opacity: 0;
-                    padding: 0 6px;
-                    @include transition;
-                    @include fontSize(16);
-                }
-            }
+        span {
+          opacity: 0;
+          padding: 0 6px;
+          @include transition;
+          @include fontSize(16);
         }
+      }
     }
+  }
 }
 
 @media screen and (min-width: 1024px) {
-    h1 {
-        @include fontSize(20);
-        margin-bottom: 0.4em;
-        padding-bottom: 0.4em;
-    }
+  h1 {
+    @include fontSize(20);
+    margin-bottom: 0.4em;
+    padding-bottom: 0.4em;
+  }
 
-    h2 {
-        @include fontSize(18);
-        line-height: 100%;
-        margin: 20px 0;
-        letter-spacing: 5px;
-        text-transform: uppercase;
-        font-weight: 200;
-    }
+  h2 {
+    @include fontSize(18);
+    line-height: 100%;
+    margin: 20px 0;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 200;
+  }
 
-    .page {
-        width: 980px;
-        padding: 0 15px;
-        margin: 0;
-        @include fontSize(16);
-        line-break: 150%;
-    }
+  .page {
+    width: 980px;
+    padding: 0 15px;
+    margin: 0;
+    @include fontSize(16);
+    line-break: 150%;
+  }
 
-    strong,
-    .strong {
-        font-weight: 300;
-        letter-spacing: 4px;
-    }
+  strong,
+  .strong {
+    font-weight: 300;
+    letter-spacing: 4px;
+  }
 
-    .spinning-nav {
-        flex-direction: row;
-        justify-content: space-around;
-        margin-top: 50px;
-        .md-txt {
-            margin-top: 35px;
-            @include fontSize(18);
+  .spinning-nav {
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 50px;
+    .md-txt {
+      margin-top: 35px;
+      @include fontSize(18);
+    }
+  }
+
+  ul.nav {
+    display: inline-block;
+    padding-left: 30px;
+
+    li {
+      display: inline-block;
+      list-style: none;
+
+      i {
+        padding-right: 0.5em;
+      }
+
+      a {
+        display: block;
+        padding: 5px 5px;
+        text-decoration: none;
+
+        span {
+          opacity: 0;
+          padding: 0 6px;
+          @include transition;
+          @include fontSize(16);
         }
+      }
     }
-
-    ul.nav {
-        display: inline-block;
-        padding-left: 30px;
-
-        li {
-            display: inline-block;
-            list-style: none;
-
-            i {
-                padding-right: 0.5em;
-            }
-
-            a {
-                display: block;
-                padding: 5px 5px;
-                text-decoration: none;
-
-                span {
-                    opacity: 0;
-                    padding: 0 6px;
-                    @include transition;
-                    @include fontSize(16);
-                }
-            }
-        }
-    }
+  }
 }

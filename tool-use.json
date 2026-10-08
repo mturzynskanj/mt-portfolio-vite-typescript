@@ -1,0 +1,47 @@
+{
+  "session_id": "cc12807e-2d9a-41dd-8ef1-a4eead42ccc0",
+  "transcript_path": "C:\\Users\\mturz\\.claude\\projects\\C--Users-mturz-Dev-portfolio-mt-portfolio-vite-typescript\\cc12807e-2d9a-41dd-8ef1-a4eead42ccc0.jsonl",
+  "cwd": "C:\\Users\\mturz\\Dev\\portfolio\\mt-portfolio-vite-typescript",
+  "scratchpad_dir": "C:\\Users\\mturz\\AppData\\Local\\Temp\\claude\\C--Users-mturz-Dev-portfolio-mt-portfolio-vite-typescript\\cc12807e-2d9a-41dd-8ef1-a4eead42ccc0\\scratchpad",
+  "prompt_id": "c693e14e-97fb-48b9-96e3-7dae073ee01c",
+  "permission_mode": "auto",
+  "effort": {
+    "level": "high"
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "C:\\Users\\mturz\\Dev\\portfolio\\mt-portfolio-vite-typescript\\src\\pages\\AboutMe.tsx",
+    "old_string": "      <h2>About Me Maria Turzynska</h2>",
+    "new_string": "      <h2>Hi, I'm Maria Turzynska — a Front-End Software Engineer</h2>",
+    "replace_all": false
+  },
+  "tool_response": {
+    "filePath": "C:\\Users\\mturz\\Dev\\portfolio\\mt-portfolio-vite-typescript\\src\\pages\\AboutMe.tsx",
+    "oldString": "      <h2>About Me Maria Turzynska</h2>",
+    "newString": "      <h2>Hi, I'm Maria Turzynska — a Front-End Software Engineer</h2>",
+    "originalFile": "import cat_11 from \"../images/cat_11.png\";\nimport backyard_2023 from \"../images/backyard_2023_1.jpg\";\nimport spring_backyard_2022 from \"../images/spring_backyard_2022.jpg\";\nimport backyard_2023_2 from \"../images/backyard_2023_2.jpg\";\nimport backyard_2023_4 from \"../images/backyard_2023_4.jpg\";\nimport mexican_sunflower from \"../images/mexican_sunflower.png\";\nimport sunflower from \"../images/sunflower.png\";\nimport orange_cat from \"../images/orange_cat.png\";\nimport franky from \"../images/franky.png\";\nimport cat4 from \"../images/cat4.jpg\";\nimport cat6 from \"../images/cat6.png\";\nimport cat7 from \"../images/cat_7.png\";\nimport cats_2_21_1 from \"../images/cats_2_21_1.png\";\nimport cats_2_21_2 from \"../images/cats_2_21_2.png\";\nimport cats_2_21_3 from \"../images/cats_2_21_3.png\";\nimport cats_2_21_4 from \"../images/cats_2_21_4.png\";\nimport { Carousel } from \"@mturzynskanj/ui-react-lib\";\n/*comments 2*/\n\nconst AboutMe = () => {\n  return (\n    <section className=\"page\">\n      <h2>About Me Maria Turzynska</h2>\n      <div className=\"about-me-wrapper\">\n        <ul className=\"indented-list\">\n          <p>\n            I am a software engineer with passion for front-end technologies. I\n            like the visual aspect of developing UI and I am obsessed with\n            clean, consistend and intuitive interfaces.\n          </p>\n          <p>\n            I helped shape design decisions related to performance while\n            accounting for the needs of end users and businesses. I would always\n            take on the initiative to research multiple UI options and put forth\n            the best technical solution that simplified the user’s workflow.\n          </p>\n          <li>\n            <strong>Hobbies</strong>\n            <p>\n              {\" \"}\n              Gardening - I transformed a lawn only backyard to an oasis for\n              many birds and butterflies.\n            </p>\n\n            <Carousel>\n              <div className=\"flex-item\">\n                <img src={backyard_2023} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={spring_backyard_2022} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={backyard_2023_2} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={backyard_2023_4} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={mexican_sunflower} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={sunflower} alt=\"c\" />\n              </div>\n            </Carousel>\n            <p></p>\n            <p></p>\n            <p>\n              I volunteer in no kill animal shelter - helping these little\n              'furry monsters' to find forever home.{\" \"}\n            </p>\n            <Carousel>\n              <div className=\"flex-item\">\n                <img src={cat_11} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={orange_cat} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={franky} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={cat4} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={cat6} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={cat7} alt=\"c\" />\n              </div>\n\n              <div className=\"flex-item\">\n                <img src={cats_2_21_1} alt=\"c\" />\n              </div>\n\n              <div className=\"flex-item\">\n                <img src={cats_2_21_2} alt=\"c\" />\n              </div>\n\n              <div className=\"flex-item\">\n                <img src={cats_2_21_3} alt=\"c\" />\n              </div>\n              <div className=\"flex-item\">\n                <img src={cats_2_21_4} alt=\"c\" />\n              </div>\n            </Carousel>\n          </li>\n\n          <li>\n            <strong>Weaknesses</strong>\n            <p>Chooocooolate !!!</p>\n          </li>\n        </ul>\n      </div>\n    </section>\n  );\n};\n\nexport default AboutMe;\n",
+    "structuredPatch": [
+      {
+        "oldStart": 20,
+        "oldLines": 7,
+        "newStart": 20,
+        "newLines": 7,
+        "lines": [
+          " const AboutMe = () => {",
+          "   return (",
+          "     <section className=\"page\">",
+          "-      <h2>About Me Maria Turzynska</h2>",
+          "+      <h2>Hi, I'm Maria Turzynska — a Front-End Software Engineer</h2>",
+          "       <div className=\"about-me-wrapper\">",
+          "         <ul className=\"indented-list\">",
+          "           <p>"
+        ]
+      }
+    ],
+    "userModified": false,
+    "replaceAll": false
+  },
+  "tool_use_id": "toolu_01NDyMpfznp4W6hHZFbgggXA",
+  "duration_ms": 228
+}
