@@ -12,11 +12,11 @@ const AboutThisPage = () => (
         2. React, React Hooks, React Router v6
         <p>
           This website is implemented as a Single Page Application. <br />
-          Projects data is stored as JSON in the Firebease Firestore DB <br />
+          Projects data is stored as JSON in the Firebase Firestore DB <br />
           Routing of this applications is managed with React Router v6. <br />
           Only Admin of this application can access Profile page. <br />
           From the Profile page, the Admin can edit/add projects that are listed
-          in the Porfolio page. <br />
+          in the Portfolio page. <br />
           The authentication of the Admin is based on email and password. <br />
           Admin credentials are stored in Firebase Firestore DB users
           collection.
@@ -42,8 +42,26 @@ const AboutThisPage = () => (
           to implement animations and transitions.
         </p>
       </li>
-      <li>3. Material UI </li>
-      <li>4. Font Awesome Library</li>
+      <li>
+        5. Claude Code &amp; a spec-driven workflow
+        <p>
+          The latest updates to this site were built with Claude Code using a
+          spec-driven workflow. <br />
+          Every feature starts as a spec in <code>_specs/</code>, followed by an
+          implementation plan in <code>_plans/</code>, before any code is
+          written. <br />I added custom slash commands to automate that process:{" "}
+          <code>/spec</code> turns a short idea into a feature branch and a spec
+          file, <code>/component</code> scaffolds a new UI component test-first
+          (TDD), and <code>/commit-message</code> drafts a commit message from
+          the staged diff. <br />A <code>CLAUDE.md</code> file documents the
+          architecture, data model and conventions so the assistant follows the
+          same patterns as the rest of the codebase. <br />A PostToolUse hook
+          runs Prettier on every edited file, keeping formatting consistent
+          automatically.
+        </p>
+      </li>
+      <li>6. Material UI </li>
+      <li>7. Font Awesome Library</li>
     </ul>
   </section>
 );
