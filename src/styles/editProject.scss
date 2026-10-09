@@ -1,0 +1,47 @@
+@import "variables";
+
+.projectFilterBar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.editProjectList {
+  list-style: none;
+  padding: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.editProjectRow {
+  padding: 12px 8px;
+  border-bottom: 1px solid $brd-color;
+  a {
+    color: $highlight-txt;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.errorMessage {
+  color: $accent-color;
+}
+
+.clientFieldGroup {
+  width: 100%;
+  .clientRow {
+    margin-bottom: 8px;
+  }
+}
+
+.existingImagePreview {
+  margin-bottom: 8px;
+  img {
+    max-width: 200px;
+    display: block;
+  }
+}

@@ -9,6 +9,7 @@ const CustomTextArea = ({
   required,
   type,
   size,
+  defaultValue,
 }: IInputField) => {
   const onChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     handleChange(e.target.value, name);
@@ -21,6 +22,7 @@ const CustomTextArea = ({
       required={required ? required : false}
       label={label}
       size={size}
+      defaultValue={defaultValue}
       multiline={true}
       maxRows="10"
     />

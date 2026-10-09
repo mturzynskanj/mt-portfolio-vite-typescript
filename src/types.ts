@@ -26,12 +26,19 @@ export interface IInputField {
   size?: "small" | "medium";
   accept?: string;
   multiple?: boolean;
+  defaultValue?: string;
+  existingImageUrl?: string;
   handleChange: (file: File | string | null, name: string) => void;
 }
 
 export interface IFormData {
   email: string;
   password: string;
+}
+
+export interface IClient {
+  name: string;
+  url: string;
 }
 
 export interface IProjectData {
@@ -41,7 +48,8 @@ export interface IProjectData {
   url: string;
   image: string;
   information: string;
-  [key: string]: string | boolean;
+  client: IClient[];
+  [key: string]: string | boolean | IClient[];
 }
 
 export interface IProject {

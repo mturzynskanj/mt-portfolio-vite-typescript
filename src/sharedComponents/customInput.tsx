@@ -9,8 +9,9 @@ const CustomInput = ({
   required = true,
   type,
   size,
+  defaultValue,
 }: IInputField) => {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(defaultValue ?? "");
   const onChange = (e: ChangeEvent<HTMLInputElement>): void => {
     if (type === "file" && !e.target.files) {
       return;

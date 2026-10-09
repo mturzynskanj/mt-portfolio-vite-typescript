@@ -9,6 +9,7 @@ const ImageUpload = ({
   required = true,
   type,
   size,
+  existingImageUrl,
 }: IInputField) => {
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) {
@@ -18,16 +19,27 @@ const ImageUpload = ({
   };
 
   return (
-    <TextField
-      type={type}
-      onChange={onChange}
-      required={required ? required : false}
-      label={label}
-      size={size}
-      inputProps={{
-        multiple: true,
-      }}
-    />
+    <>
+      {existingImageUrl && (
+        <div className="existingImagePreview">
+          <img src={existingImageUrl} alt="Current project" />
+          <p className="helperTxt">
+            Current image shown. Choose a new file to replace it, or leave it to
+            keep the current image.
+          </p>
+        </div>
+      )}
+      <TextField
+        type={type}
+        onChange={onChange}
+        required={required ? required : false}
+        label={label}
+        size={size}
+        inputProps={{
+          multiple: true,
+        }}
+      />
+    </>
   );
 };
 

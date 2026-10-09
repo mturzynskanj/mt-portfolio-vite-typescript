@@ -1,20 +1,16 @@
 import { useState, useRef, useEffect, FormEvent } from "react";
 import { getAuth } from "firebase/auth";
-import {
-  getStorage,
-  ref,
-  uploadBytesResumable,
-  getDownloadURL,
-} from "firebase/storage";
 import { addDoc, collection } from "firebase/firestore";
 import { db } from "../firebase/firebaseConfiguration";
-import { v4 as uuidv4 } from "uuid";
+import { uploadProjectImage } from "../firebase/storage";
 import CircularProgress from "@mui/material/CircularProgress";
 import CustomTextArea from "../sharedComponents/customTextArea";
 import CustomInput from "../sharedComponents/customInput";
 import ImageUpload from "../sharedComponents/fileUpload";
+import ClientFieldGroup from "../sharedComponents/clientFieldGroup";
 import Grid from "@mui/material/Grid";
 import { toast } from "react-toastify";
+import { IClient } from "../types";
 
 interface INewProjectFormData {
   name: string;
@@ -25,13 +21,16 @@ interface INewProjectFormData {
 }
 
 const AddNewProject = () => {
-  const formData: INewProjectFormData = {
+  // Held in a ref, not a plain object: adding/removing a client row re-renders,
+  // which would otherwise reset the fields already typed into this form.
+  const formDataRef = useRef<INewProjectFormData>({
     name: "",
     url: "",
     images: [],
     information: "",
     visible: true,
-  };
+  });
+  const [clients, setClients] = useState<IClient[]>([]);
   const [loading] = useState(false);
 
   const auth = getAuth();
@@ -62,50 +61,17 @@ const AddNewProject = () => {
   }
 
   const handleChange = (value: string | File | null, name: string) => {
-    if (name === "images") {
-      console.log("what is value for images", value);
-    }
-    (formData as unknown as Record<string, unknown>)[name] = value;
+    (formDataRef.current as unknown as Record<string, unknown>)[name] = value;
   };
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-
-    // store image in firebase
-    const storeImage = async (image: File): Promise<string> => {
-      return new Promise((resolve, reject) => {
-        const storage = getStorage();
-        const fileName = `${auth.currentUser?.uid}-${image.name}-${uuidv4()}`;
-        const storageRef = ref(storage, "images/" + fileName);
-        const uploadTask = uploadBytesResumable(storageRef, image);
-        uploadTask.on(
-          "state_changed",
-          (snapshot) => {
-            // Observe state change events such as progress, pause, and resume
-            switch (snapshot.state) {
-              case "paused":
-                break;
-              case "running":
-                console.log("Upload is running");
-                break;
-            }
-          },
-          (error) => {
-            reject(error);
-          },
-          () => {
-            // Handle successful uploads on complete
-            // For instance, get the download URL: https://firebasestorage.googleapis.com/...
-            getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-              resolve(downloadURL);
-            });
-          },
-        );
-      });
-    };
+    const formData = formDataRef.current;
 
     const imgUrls = await Promise.all(
-      [...formData.images].map((image) => storeImage(image)),
+      [...formData.images].map((image) =>
+        uploadProjectImage(image, auth.currentUser?.uid ?? ""),
+      ),
     ).catch(() => {
       toast.error("Image not uploaded");
       return [] as string[];
@@ -113,6 +79,7 @@ const AddNewProject = () => {
 
     const formDataCopy: Record<string, unknown> = {
       ...formData,
+      client: clients,
       image: imgUrls[0],
     };
 
@@ -156,6 +123,9 @@ const AddNewProject = () => {
               handleChange={handleChange}
               multiple
             />
+          </Grid>
+          <Grid item>
+            <ClientFieldGroup clients={clients} onChange={setClients} />
           </Grid>
         </Grid>
         <Grid item xs={12} md={12} xl={12}>

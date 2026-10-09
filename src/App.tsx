@@ -10,6 +10,8 @@ import SignUp from "./pages/SignUp";
 import ForgotPassword from "./pages/ForgotPassword";
 import AddNewProject from "./pages/AddNewProject";
 import Profile from "./pages/Profile";
+import EditExistingProjects from "./pages/EditExistingProjects";
+import EditProject from "./pages/EditProject";
 import PrivateRoute from "./components/PrivateRoute";
 import {
   Route,
@@ -33,6 +35,13 @@ const router = createBrowserRouter(
         <Route path="/signUp" element={<SignUp />} />
         <Route path="/profile" element={<PrivateRoute />}>
           <Route path="/profile" element={<Profile />} />
+        </Route>
+        <Route path="/editExistingProject" element={<PrivateRoute />}>
+          <Route
+            path="/editExistingProject"
+            element={<EditExistingProjects />}
+          />
+          <Route path="/editExistingProject/:id" element={<EditProject />} />
         </Route>
         <Route path="/forgotPassword" element={<ForgotPassword />} />
         <Route path="/addNewProject" element={<AddNewProject />} />
