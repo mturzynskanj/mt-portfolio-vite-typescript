@@ -9,7 +9,7 @@ const Header = () => {
           <NavLink to="/">
             <img src={logo} alt="logo" />
           </NavLink>
-          <span className="sml-txt">201-398-8954</span>
+          <span className="sml-txt">Cell: 201-398-8954</span>
         </div>
       </div>
     </header>
