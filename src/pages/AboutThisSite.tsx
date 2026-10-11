@@ -57,7 +57,11 @@ const AboutThisPage = () => (
           architecture, data model and conventions so the assistant follows the
           same patterns as the rest of the codebase. <br />A PostToolUse hook
           runs Prettier on every edited file, keeping formatting consistent
-          automatically.
+          automatically. <br />
+          The repository is also connected to the Claude GitHub App: mentioning{" "}
+          <code>@claude</code> in an issue or pull request triggers a GitHub
+          Actions workflow that runs Claude Code to review, fix or implement
+          changes directly on GitHub.
         </p>
       </li>
       <li>6. Material UI </li>
