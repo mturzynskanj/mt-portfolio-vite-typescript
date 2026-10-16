@@ -17,9 +17,15 @@ const Resume = () => {
               <strong>SUMMARY</strong>
             </h3>
             <p>
-              UI developer/programmer with strong experience in object-oriented
+              Full-stack developer with strong experience in object-oriented
               design and modern JavaScript frameworks, skilled in designing and
               building clean, intuitive, and consistent user interfaces.
+              <br />
+              Focused on AI engineering: building retrieval-augmented generation
+              (RAG) pipelines, giving models tools to take actions and call
+              APIs, implementing MCP servers that connect AI assistants to
+              external systems, and automating development workflows with Claude
+              Code.
               <br />
               Meticulous about visual alignment and design consistency, with a
               practice of evaluating multiple implementation options for each
@@ -52,6 +58,24 @@ const Resume = () => {
               Testing: React Testing Library, Playwright (fixtures, page
               objects)
             </p>
+            <p>
+              <strong>AI Engineering:</strong>
+              <br />
+              Retrieval-augmented generation (RAG) pipelines grounding LLM
+              answers in real data
+              <br />
+              Tool use / function calling so models can take actions and call
+              APIs
+              <br />
+              MCP (Model Context Protocol) servers connecting AI assistants to
+              external systems
+              <br />
+              Claude Code with a spec-driven workflow: custom slash commands to
+              automate repeatable development tasks, a CLAUDE.md conventions
+              file, PostToolUse hooks, and the Claude GitHub App running code
+              review and fixes from GitHub Actions
+            </p>
+
             <p>
               <strong>DevOps</strong>
               <br />
@@ -119,7 +143,7 @@ const Resume = () => {
                 through a clear and intuitive user interface.
               </p>
               <p>
-                Implemented end-to-end and API testcl coverage using Playwright
+                Implemented end-to-end and API test coverage using Playwright
                 library.
               </p>
               <p>
