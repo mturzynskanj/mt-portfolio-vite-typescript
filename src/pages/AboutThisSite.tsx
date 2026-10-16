@@ -75,6 +75,69 @@ const AboutThisPage = () => (
       <li>
         <span className="list-title">7. Font Awesome Library</span>
       </li>
+      <li id="ask-assistant">
+        <span className="list-title">
+          8. &ldquo;Ask about my work&rdquo; &mdash; a grounded RAG assistant
+        </span>
+        <p>
+          The chat panel in the corner answers questions about my work. It is
+          retrieval-augmented, not a chatbot with my CV pasted into a prompt:
+          every answer is built from Markdown I wrote myself in{" "}
+          <code>_content/</code>, and it links back to the section it drew
+          from. <br />
+          <br />
+          <strong>Why no vector database.</strong> A build-time script splits
+          that Markdown on its heading structure, embeds each section, and
+          writes the vectors to a single <code>corpus.json</code> that ships
+          inside the Cloud Function. At question time the function embeds the
+          question and computes cosine similarity against every chunk in
+          memory. For a corpus this size that is a few dozen dot products
+          &mdash; well under a millisecond, no query cost, no extra
+          infrastructure, and the whole index is reviewable in a git diff.{" "}
+          <br />
+          Firestore has built-in vector search, and it was the obvious
+          alternative. I chose not to use it here because it would add a billed
+          read and a network round trip per question, plus a KNN index to
+          deploy, in exchange for scaling I do not need. The honest threshold:
+          once the corpus outgrows what is comfortable to load into memory on
+          every cold start &mdash; call it a few thousand chunks &mdash; or
+          once content needs to change without a redeploy, the trade flips and
+          Firestore wins. The migration is a small one by design: only one
+          module knows how chunks are stored. <br />
+          <br />
+          <strong>Two providers, on purpose.</strong> Generation runs on Claude
+          Opus 5. Anthropic ships no embeddings endpoint, so embeddings come
+          from Voyage AI. The index records which embedding model produced it,
+          and the function refuses to start if that does not match what it uses
+          for queries &mdash; a mismatch is the one failure mode that would
+          otherwise pass silently, because the arithmetic still works and only
+          the rankings become meaningless. <br />
+          <br />
+          <strong>How it avoids making things up.</strong> Three mechanisms,
+          not one prompt. The system instruction permits answers only from the
+          supplied sources and forbids inventing an employer, date or
+          technology. A relevance floor sits in front of the model: if the
+          best-matching chunk scores too low, the function returns &ldquo;I
+          don&rsquo;t have anything on that&rdquo; without a generation call at
+          all, so the cheapest path is also the one that cannot fabricate. The
+          same floor is applied per chunk, so a question that matches one
+          section never drags unrelated sections into the context window. And
+          the visitor&rsquo;s question is only ever placed in a user turn,
+          never concatenated into the system instruction &mdash; which makes
+          prompt injection a structural impossibility rather than something the
+          model is asked to resist. <br />
+          <br />
+          <strong>What bounds the bill.</strong> It is a public endpoint that
+          spends money per question, so: Firebase App Check proves the caller
+          is really this site, a per-visitor hourly limit and a site-wide daily
+          cap live in Firestore, questions are length-capped, conversation
+          history is trimmed, and answers are capped at 1,024 output tokens.
+          Answers stream over Server-Sent Events rather than a callable
+          function, because callable streaming is not in the Firebase JS SDK
+          version this site pins, and Hosting buffers responses in a way that
+          breaks streaming through a rewrite.
+        </p>
+      </li>
     </ul>
   </section>
 );

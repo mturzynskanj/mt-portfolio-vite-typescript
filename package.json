@@ -8,7 +8,13 @@
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check:content": "npm --prefix functions run check:content",
+    "index:content": "npm --prefix functions run index",
+    "verify:index": "npm --prefix functions run verify:index",
+    "functions:test": "npm --prefix functions test",
+    "functions:lint": "npm --prefix functions run lint"
   },
   "dependencies": {
     "@babel/preset-react": "^7.24.1",

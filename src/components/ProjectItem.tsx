@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import HiddenContent from "./HiddenContent";
 import PropTypes from "prop-types";
 import { Button } from "@mturzynskanj/ui-react-lib";
@@ -11,6 +11,19 @@ interface IProjectItemProps {
   name: string;
   url: string;
   image: string;
+  /**
+   * The Firestore document id, used only for the anchor a citation link
+   * targets. Distinct from `id`, which is the document's own ordering field and
+   * is what the accordion's open/closed state keys on.
+   */
+  docId?: string;
+  /**
+   * Set when the page was opened at this project's anchor — e.g. a citation
+   * link from the ask panel pointing at `/portfolio#project-<docId>`. Details
+   * are gated by two independent pieces of state, so arriving by link has to
+   * drive this one as well as `activeProject`.
+   */
+  initiallyExpanded?: boolean;
 }
 
 const ProjectItem = ({
@@ -21,8 +34,17 @@ const ProjectItem = ({
   name,
   url,
   image,
+  docId,
+  initiallyExpanded = false,
 }: IProjectItemProps) => {
-  const [isChildVisible, setIsChildVisible] = useState(false);
+  const [isChildVisible, setIsChildVisible] = useState(initiallyExpanded);
+
+  // The hash can change after mount (a second citation click while already on
+  // /portfolio), which the initial state alone would miss.
+  useEffect(() => {
+    if (initiallyExpanded) setIsChildVisible(true);
+  }, [initiallyExpanded]);
+
   const handleClick = () => {
     // Note: the shared Button component's onClick doesn't forward the native
     // event, so this can no longer stopPropagation() to the parent <ul>'s
@@ -31,7 +53,9 @@ const ProjectItem = ({
   };
 
   return (
-    <li className="item">
+    // The anchor citation links target; nothing emitted an id per project
+    // before, so `/portfolio#project-<docId>` had nowhere to land.
+    <li className="item" id={docId ? `project-${docId}` : undefined}>
       <ul
         className={"collapsed " + (activeProject === id ? " in" : "")}
         onClick={() => setActiveProject(id)}
@@ -76,6 +100,8 @@ ProjectItem.propTypes = {
   name: PropTypes.string,
   url: PropTypes.string,
   image: PropTypes.string,
+  docId: PropTypes.string,
+  initiallyExpanded: PropTypes.bool,
 };
 
 export default ProjectItem;

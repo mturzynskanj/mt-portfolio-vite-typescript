@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Local env files. `*.local` above only covers .env.local, and the ask panel
+# introduced the first env vars this project reads.
+.env
+.env.*
+!.env.example
+
+# Compiled Cloud Functions output
+functions/lib
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

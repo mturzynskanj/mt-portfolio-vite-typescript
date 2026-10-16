@@ -20,10 +20,12 @@ import { Carousel } from "@mturzynskanj/ui-react-lib";
 const AboutMe = () => {
   return (
     <section className="page">
-      <h2>Hi, I'm Maria Turzynska — a Front-End Software Engineer</h2>
+      <h2 id="intro">
+        Hi, I'm Maria Turzynska — a Front-End Software Engineer
+      </h2>
       <div className="about-me-wrapper">
         <ul className="indented-list">
-          <p>
+          <p id="about-approach">
             I'm a full-stack developer with a keen eye for user interfaces. I
             care about how software feels, not just whether it works. Lately
             I've been focused on AI engineering: building retrieval-augmented
@@ -35,7 +37,7 @@ const AboutMe = () => {
             meet: making AI features that are genuinely useful, reliable, and
             pleasant to use.
           </p>
-          <p>
+          <p id="about-design-decisions">
             I helped shape design decisions related to performance while
             accounting for the needs of end users and businesses. I would always
             take on the initiative to research multiple UI options and put forth

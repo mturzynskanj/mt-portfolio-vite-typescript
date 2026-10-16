@@ -6,7 +6,11 @@ module.exports = {
     "plugin:@typescript-eslint/recommended",
     "plugin:react-hooks/recommended",
   ],
-  ignorePatterns: ["dist", ".eslintrc.cjs"],
+  // `functions/` has its own eslintrc with `env: { node: true }`; linted here
+  // it would fail on `process`, `__dirname` and friends, since this config is
+  // browser-only and `npm run lint` runs over the whole repo at
+  // --max-warnings 0.
+  ignorePatterns: ["dist", ".eslintrc.cjs", "functions"],
   parser: "@typescript-eslint/parser",
   plugins: ["react-refresh"],
   rules: {

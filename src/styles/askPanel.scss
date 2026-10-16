@@ -1,0 +1,289 @@
+@import "variables";
+@import "mixins";
+
+// Every partial re-imports variables/mixins — these are legacy `@import`, not
+// `@use`, so each file needs its own copy of the token scope.
+
+// No z-index token exists in variables.scss; the panel only has to clear the
+// page and the footer, so one local constant is enough.
+$ask-layer: 900;
+
+.askLauncher {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: $ask-layer + 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  // `common.scss` styles the bare `button` element red ($active-btn); the
+  // launcher is chrome rather than a destructive action, so it takes the
+  // accent colour instead.
+  background: $accent-color;
+  // Not the shared `box-shadow` mixin: it hardcodes `inset`, which is right for
+  // the pressed-in look it was written for and wrong for something that has to
+  // lift off the page.
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  @include fontSize(14);
+
+  &__label {
+    white-space: nowrap;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $highlight-txt;
+    outline-offset: 2px;
+  }
+}
+
+.askPanel {
+  position: fixed;
+  right: 16px;
+  bottom: 68px;
+  z-index: $ask-layer;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  // Leaves the launcher and some page visible above the panel.
+  max-height: min(70vh, 560px);
+  padding: 12px 16px 16px;
+  background: $bkg-secondary;
+  color: $txt-base-color;
+  border: 1px solid $brd-color;
+  @include border-radius(8px);
+  // Plain declaration, for the same reason as the launcher above.
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h3 {
+      margin: 0;
+      @include fontSize(16);
+      color: $bkg-main-light;
+    }
+  }
+
+  &__close {
+    background: none;
+    color: $txt-base-color;
+    @include fontSize(20);
+    line-height: 1;
+    padding: 0 4px;
+
+    &:hover {
+      color: $bkg-main-light;
+    }
+  }
+
+  &__framing {
+    margin: 4px 0 10px;
+    // .helperTxt's green reads as a success message here; this is just prose.
+    color: $txt-base-color;
+    @include fontSize(12);
+  }
+
+  // The only scrolling region, so the page itself never grows.
+  &__scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 80px;
+  }
+
+  &__pending {
+    padding: 8px 0;
+  }
+
+  &__error {
+    margin: 8px 0 0;
+    padding: 8px;
+    border: 1px solid $accent-color;
+    @include border-radius(4px);
+
+    p {
+      margin: 0 0 6px;
+      @include fontSize(13);
+    }
+
+    button {
+      @include fontSize(12);
+      padding: 4px 10px;
+    }
+  }
+
+  &__form {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+
+    button[type="submit"] {
+      padding: 8px 14px;
+      white-space: nowrap;
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+
+    // The MUI TextField renders on a dark panel, so its own defaults need
+    // nudging rather than restyling wholesale.
+    .MuiInputBase-input,
+    .MuiInputLabel-root {
+      color: $txt-base-color;
+    }
+
+    .MuiOutlinedInput-notchedOutline {
+      border-color: $brd-color;
+    }
+  }
+}
+
+.askSuggestions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  &__item {
+    width: 100%;
+    text-align: left;
+    background: none;
+    color: $highlight-txt;
+    border: 1px solid $brd-color;
+    padding: 8px 10px;
+    @include border-radius(4px);
+    @include fontSize(13);
+    line-height: 1.35;
+
+    &:hover:not(:disabled) {
+      border-color: $highlight-txt;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.askTranscript {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.askTurn {
+  & + & {
+    margin-top: 12px;
+  }
+
+  &__who {
+    display: block;
+    @include fontSize(11);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $brd-color;
+    margin-bottom: 2px;
+  }
+
+  &__body {
+    @include fontSize(13);
+    line-height: 1.45;
+    // Long URLs or identifiers must not widen the panel.
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  &--user &__body {
+    color: $bkg-main-light;
+  }
+
+  // Blinking caret while tokens arrive, so a slow cold start reads as
+  // "working" rather than "broken".
+  &__caret {
+    display: inline-block;
+    width: 7px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: $highlight-txt;
+    animation: askCaretBlink 1s steps(2, start) infinite;
+  }
+}
+
+.askCitations {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dotted $brd-color;
+
+  &__title {
+    margin: 0 0 4px;
+    @include fontSize(11);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $brd-color;
+    font-weight: normal;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li + li {
+    margin-top: 2px;
+  }
+
+  a {
+    color: $highlight-txt;
+    @include fontSize(12);
+    overflow-wrap: anywhere;
+  }
+}
+
+@keyframes askCaretBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+// Honour a reduced-motion preference for the caret.
+@media (prefers-reduced-motion: reduce) {
+  .askTurn__caret {
+    animation: none;
+  }
+}
+
+// Below the site's narrowest breakpoint the panel becomes a bottom sheet:
+// a 360px floating card would overflow a 320px viewport and force the
+// horizontal page scroll the spec rules out.
+@media screen and (max-width: 767px) {
+  .askPanel {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 80vh;
+    @include border-radius(8px 8px 0 0);
+  }
+
+  .askLauncher {
+    right: 12px;
+    bottom: 12px;
+
+    &__label {
+      // Keep the icon only, so the launcher never covers page content.
+      @include fontSize(13);
+    }
+  }
+}
