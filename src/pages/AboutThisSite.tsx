@@ -4,12 +4,15 @@ const AboutThisPage = () => (
     <ul className="indented-list">
       <strong>This site was created using following technologies:</strong>
       <li>
-        1. Vitejs - dev server that serves source files over native ES modules,
-        with rich built-in features and fast Hot Module Replacement (HMR).
+        <span className="list-title">1. Vitejs</span> - dev server that serves
+        source files over native ES modules, with rich built-in features and
+        fast Hot Module Replacement (HMR).
       </li>
 
       <li>
-        2. React, React Hooks, React Router v6
+        <span className="list-title">
+          2. React, React Hooks, React Router v6
+        </span>
         <p>
           This website is implemented as a Single Page Application. <br />
           Projects data is stored as JSON in the Firebase Firestore DB <br />
@@ -23,7 +26,7 @@ const AboutThisPage = () => (
         </p>
       </li>
       <li>
-        3. Custom React Components Library
+        <span className="list-title">3. Custom React Components Library</span>
         <p>
           I implemented custom components react library.
           <br />
@@ -34,7 +37,7 @@ const AboutThisPage = () => (
       </li>
 
       <li>
-        4. Sass
+        <span className="list-title">4. Sass</span>
         <p>
           Layout of the page is implemented with Flexbox. <br />
           For styling and visual effects I used Sass preprocessor.
@@ -43,7 +46,9 @@ const AboutThisPage = () => (
         </p>
       </li>
       <li>
-        5. Claude Code &amp; a spec-driven workflow
+        <span className="list-title">
+          5. Claude Code &amp; a spec-driven workflow
+        </span>
         <p>
           The latest updates to this site were built with Claude Code using a
           spec-driven workflow. <br />
@@ -64,8 +69,12 @@ const AboutThisPage = () => (
           changes directly on GitHub.
         </p>
       </li>
-      <li>6. Material UI </li>
-      <li>7. Font Awesome Library</li>
+      <li>
+        <span className="list-title">6. Material UI</span>
+      </li>
+      <li>
+        <span className="list-title">7. Font Awesome Library</span>
+      </li>
     </ul>
   </section>
 );

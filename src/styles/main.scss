@@ -196,6 +196,15 @@ ul.indented-list {
   p {
     margin-left: 30px;
   }
+
+  .list-title {
+    display: inline-block;
+    background-color: $highlight-txt;
+    color: $bkg-secondary;
+    border-radius: 3px;
+    padding: 2px 6px;
+    line-height: 20px;
+  }
 }
 
 //special effects

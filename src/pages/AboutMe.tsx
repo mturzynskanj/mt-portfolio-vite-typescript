@@ -24,9 +24,16 @@ const AboutMe = () => {
       <div className="about-me-wrapper">
         <ul className="indented-list">
           <p>
-            I am a software engineer with passion for front-end technologies. I
-            like the visual aspect of developing UI and I am obsessed with
-            clean, consistend and intuitive interfaces.
+            I'm a full-stack developer with a keen eye for user interfaces. I
+            care about how software feels, not just whether it works. Lately
+            I've been focused on AI engineering: building retrieval-augmented
+            generation (RAG) pipelines that ground LLM answers in real data,
+            giving models tools so they can take actions and call APIs, building
+            MCP (Model Context Protocol) servers that connect AI assistants to
+            external systems, and creating custom slash commands that automate
+            repeatable development workflows. I enjoy the space where these
+            meet: making AI features that are genuinely useful, reliable, and
+            pleasant to use.
           </p>
           <p>
             I helped shape design decisions related to performance while
