@@ -44,7 +44,7 @@ const AboutMe = () => {
             the best technical solution that simplified the user’s workflow.
           </p>
           <li>
-            <strong>Hobbies</strong>
+            <span className="list-title">Hobbies</span>
             <p>
               {" "}
               Gardening - I transformed a lawn only backyard to an oasis for
@@ -115,7 +115,7 @@ const AboutMe = () => {
           </li>
 
           <li>
-            <strong>Weaknesses</strong>
+            <span className="list-title">Weaknesses</span>
             <p>Chooocooolate !!!</p>
           </li>
         </ul>
