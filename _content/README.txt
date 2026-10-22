@@ -63,6 +63,7 @@ Anchors currently available:
     /resume#experience-lehman-college
     /aboutMe#intro
     /aboutMe#about-approach
+    /aboutMe#about-ai-engineering
     /aboutMe#about-design-decisions
     /aboutThisSite#ask-assistant
     /portfolio#project-<firestore document id>

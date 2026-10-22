@@ -116,10 +116,13 @@ const Resume = () => {
 
             <section className="panel" id="education">
               <h3>EDUCATION</h3>
-              <p>Masters in Computer Science, Lehman College, New York</p>
               <p>
-                {" "}
-                Masters of Engineering, Polytechnic University of Gdansk, Poland
+                Master of Science in Computer Science, Lehman College (CUNY), NY
+              </p>
+
+              <p>
+                Master of Engineering in Civil Engineering, Gdańsk University of
+                Technology, Gdańsk, Poland
               </p>
             </section>
             <section className="panel" id="experience">

@@ -46,8 +46,14 @@ const AboutThisPage = () => (
         </p>
       </li>
       <li>
+        <span className="list-title">5. Material UI</span>
+      </li>
+      <li>
+        <span className="list-title">6. Font Awesome Library</span>
+      </li>
+      <li>
         <span className="list-title">
-          5. Claude Code &amp; a spec-driven workflow
+          7. Claude Code &amp; a spec-driven workflow
         </span>
         <p>
           The latest updates to this site were built with Claude Code using a
@@ -69,12 +75,7 @@ const AboutThisPage = () => (
           changes directly on GitHub.
         </p>
       </li>
-      <li>
-        <span className="list-title">6. Material UI</span>
-      </li>
-      <li>
-        <span className="list-title">7. Font Awesome Library</span>
-      </li>
+
       <li id="ask-assistant">
         <span className="list-title">
           8. &ldquo;Ask about my work&rdquo; &mdash; a grounded RAG assistant
@@ -83,59 +84,34 @@ const AboutThisPage = () => (
           The chat panel in the corner answers questions about my work. It is
           retrieval-augmented, not a chatbot with my CV pasted into a prompt:
           every answer is built from Markdown I wrote myself in{" "}
-          <code>_content/</code>, and it links back to the section it drew
-          from. <br />
+          <code>_content/</code>, and it links back to the section it drew from.{" "}
           <br />
-          <strong>Why no vector database.</strong> A build-time script splits
-          that Markdown on its heading structure, embeds each section, and
-          writes the vectors to a single <code>corpus.json</code> that ships
-          inside the Cloud Function. At question time the function embeds the
-          question and computes cosine similarity against every chunk in
-          memory. For a corpus this size that is a few dozen dot products
-          &mdash; well under a millisecond, no query cost, no extra
-          infrastructure, and the whole index is reviewable in a git diff.{" "}
           <br />
-          Firestore has built-in vector search, and it was the obvious
-          alternative. I chose not to use it here because it would add a billed
-          read and a network round trip per question, plus a KNN index to
-          deploy, in exchange for scaling I do not need. The honest threshold:
-          once the corpus outgrows what is comfortable to load into memory on
-          every cold start &mdash; call it a few thousand chunks &mdash; or
-          once content needs to change without a redeploy, the trade flips and
-          Firestore wins. The migration is a small one by design: only one
-          module knows how chunks are stored. <br />
+          Build time.
+          <br /> A script reads the markdown from /_content/ and cuts it at
+          headings, so each chunk is one coherent section like "Project X" or
+          "Role at Y." That's a better boundary than fixed-size windows, and it
+          also gives every chunk a natural link target. Each chunk is sent to
+          Voyage AI, which returns an embedding: a list of roughly a thousand
+          numbers representing what the text means. Texts about similar things
+          get similar lists. The chunks, their vectors, and the name of the
+          embedding model are saved into corpus.json, which is deployed with the
+          function. In effect, that file is the database.
           <br />
-          <strong>Two providers, on purpose.</strong> Generation runs on Claude
-          Opus 5. Anthropic ships no embeddings endpoint, so embeddings come
-          from Voyage AI. The index records which embedding model produced it,
-          and the function refuses to start if that does not match what it uses
-          for queries &mdash; a mismatch is the one failure mode that would
-          otherwise pass silently, because the arithmetic still works and only
-          the rankings become meaningless. <br />
+          Query time. <br />A question first passes the cost guards (App Check,
+          rate limits, length cap). Then it gets embedded by the same Voyage
+          model. This is why the function refuses to start on a model mismatch:
+          vectors from two different models live in unrelated coordinate
+          systems. Comparing them still produces numbers, but the numbers are
+          meaningless. <br />
           <br />
-          <strong>How it avoids making things up.</strong> Three mechanisms,
-          not one prompt. The system instruction permits answers only from the
-          supplied sources and forbids inventing an employer, date or
-          technology. A relevance floor sits in front of the model: if the
-          best-matching chunk scores too low, the function returns &ldquo;I
-          don&rsquo;t have anything on that&rdquo; without a generation call at
-          all, so the cheapest path is also the one that cannot fabricate. The
-          same floor is applied per chunk, so a question that matches one
-          section never drags unrelated sections into the context window. And
-          the visitor&rsquo;s question is only ever placed in a user turn,
-          never concatenated into the system instruction &mdash; which makes
-          prompt injection a structural impossibility rather than something the
-          model is asked to resist. <br />
+          Next, the function compares the question's vector to every chunk's
+          vector using cosine similarity. That measures the angle between two
+          vectors: pointing the same way scores near 1, unrelated scores near 0.
+          With a few dozen chunks, checking all of them is trivial, so there's
+          no need for the approximate-search indexes that vector databases exist
+          to provide.
           <br />
-          <strong>What bounds the bill.</strong> It is a public endpoint that
-          spends money per question, so: Firebase App Check proves the caller
-          is really this site, a per-visitor hourly limit and a site-wide daily
-          cap live in Firestore, questions are length-capped, conversation
-          history is trimmed, and answers are capped at 1,024 output tokens.
-          Answers stream over Server-Sent Events rather than a callable
-          function, because callable streaming is not in the Firebase JS SDK
-          version this site pins, and Hosting buffers responses in a way that
-          breaks streaming through a rewrite.
         </p>
       </li>
     </ul>

@@ -20,23 +20,26 @@ import { Carousel } from "@mturzynskanj/ui-react-lib";
 const AboutMe = () => {
   return (
     <section className="page">
-      <h2 id="intro">
-        Hi, I'm Maria Turzynska — a Front-End Software Engineer
-      </h2>
+      <h2 id="intro">Hi, I'm Maria Turzynska — a Full Stack Engineer</h2>
       <div className="about-me-wrapper">
         <ul className="indented-list">
           <p id="about-approach">
-            I'm a full-stack developer with a keen eye for user interfaces. I
-            care about how software feels, not just whether it works. Lately
-            I've been focused on AI engineering: building retrieval-augmented
-            generation (RAG) pipelines that ground LLM answers in real data,
-            giving models tools so they can take actions and call APIs, building
-            MCP (Model Context Protocol) servers that connect AI assistants to
-            external systems, and creating custom slash commands that automate
-            repeatable development workflows. I enjoy the space where these
-            meet: making AI features that are genuinely useful, reliable, and
-            pleasant to use.
+            I'm a full-stack engineer who loves designing and building user
+            interfaces. I care about how software feels, not just whether it
+            works: how one page flows into the next, how elements align, and
+            whether the design stays consistent across every screen.
           </p>
+          <p id="about-ai-engineering">
+            Lately I've been focused on AI engineering: building
+            retrieval-augmented generation (RAG) pipelines that ground LLM
+            answers in real data, giving models tools so they can take actions
+            and call APIs, building MCP (Model Context Protocol) servers that
+            connect AI assistants to external systems, and creating custom slash
+            commands that automate repeatable development workflows. I enjoy the
+            space where these meet: making AI features that are genuinely
+            useful, reliable, and pleasant to use.
+          </p>
+
           <p id="about-design-decisions">
             I helped shape design decisions related to performance while
             accounting for the needs of end users and businesses. I would always
