@@ -17,7 +17,7 @@ const Resume = () => {
               <strong>SUMMARY</strong>
             </h3>
             <p>
-              Full-stack developer with strong experience in object-oriented
+              Front End engineer with strong experience in object-oriented
               design and modern JavaScript frameworks, skilled in designing and
               building clean, intuitive, and consistent user interfaces.
               <br />

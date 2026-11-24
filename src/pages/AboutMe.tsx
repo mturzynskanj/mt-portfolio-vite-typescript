@@ -20,7 +20,7 @@ import { Carousel } from "@mturzynskanj/ui-react-lib";
 const AboutMe = () => {
   return (
     <section className="page">
-      <h2 id="intro">Hi, I'm Maria Turzynska — a Full Stack Engineer</h2>
+      <h2 id="intro">Hi, I'm Maria Turzynska — a Front End Engineer</h2>
       <div className="about-me-wrapper">
         <ul className="indented-list">
           <p id="about-approach">
