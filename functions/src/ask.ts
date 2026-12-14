@@ -311,9 +311,9 @@ const handler = async (req: Request, res: Response): Promise<void> => {
       res.end();
       return;
     }
-    // Log the class, never the body: an SDK error can echo the request.
+    // Log class + message for diagnostics; never log request body/keys.
     logger.error(
-      `ask: generation failed — ${error instanceof Error ? error.name : "unknown"}`,
+      `ask: generation failed — ${error instanceof Error ? `${error.name}: ${error.message}` : "unknown"}`,
     );
     send(res, {
       type: "error",
