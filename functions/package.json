@@ -1,0 +1,34 @@
+{
+  "name": "mt-portfolio-functions",
+  "private": true,
+  "description": "Cloud Functions + build-time RAG indexer for the Ask About My Work assistant",
+  "main": "lib/ask.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copyIndex.mjs",
+    "index": "tsx src/scripts/buildIndex.ts",
+    "verify:index": "tsx src/scripts/buildIndex.ts --verify",
+    "check:content": "tsx src/scripts/buildIndex.ts --check",
+    "lint": "eslint src --ext ts --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "npm run build && firebase emulators:start --only functions,firestore"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.0",
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@typescript-eslint/eslint-plugin": "^7.1.1",
+    "@typescript-eslint/parser": "^7.1.1",
+    "eslint": "^8.57.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.2.2",
+    "vitest": "^1.4.0"
+  }
+}

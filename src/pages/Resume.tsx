@@ -12,12 +12,12 @@ const Resume = () => {
             <p> email: mturzynskanj@gmail.com </p>
           </section>
 
-          <section className="panel">
+          <section className="panel" id="summary">
             <h3>
               <strong>SUMMARY</strong>
             </h3>
             <p>
-              Full-stack developer with strong experience in object-oriented
+              Front End engineer with strong experience in object-oriented
               design and modern JavaScript frameworks, skilled in designing and
               building clean, intuitive, and consistent user interfaces.
               <br />
@@ -43,7 +43,7 @@ const Resume = () => {
             </p>
           </section>
 
-          <section className="panel extra-spacing ">
+          <section className="panel extra-spacing " id="skills">
             <h3>TECHNICAL SKILLS</h3>
             <p>
               <strong>Programming Languages and Libraries:</strong>
@@ -58,7 +58,7 @@ const Resume = () => {
               Testing: React Testing Library, Playwright (fixtures, page
               objects)
             </p>
-            <p>
+            <p id="skills-ai-engineering">
               <strong>AI Engineering:</strong>
               <br />
               Retrieval-augmented generation (RAG) pipelines grounding LLM
@@ -114,17 +114,20 @@ const Resume = () => {
               Visual Studio Code, Charles Web Debugging Proxy, Postman
             </p>
 
-            <section className="panel">
+            <section className="panel" id="education">
               <h3>EDUCATION</h3>
-              <p>Masters in Computer Science, Lehman College, New York</p>
               <p>
-                {" "}
-                Masters of Engineering, Polytechnic University of Gdansk, Poland
+                Master of Science in Computer Science, Lehman College (CUNY), NY
+              </p>
+
+              <p>
+                Master of Engineering in Civil Engineering, Gdańsk University of
+                Technology, Gdańsk, Poland
               </p>
             </section>
-            <section className="panel">
+            <section className="panel" id="experience">
               <h3>EXPERIENCE</h3>
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-wells-fargo">
                 Wells Fargo, April 2024 - August 2026
               </h4>
               <p>
@@ -161,7 +164,7 @@ const Resume = () => {
                 centralized test visibility and traceability across teams.
               </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-royal-bank-of-canada">
                 Royal Bank of Canada, July 2018 - July 2023
               </h4>
               <p>
@@ -198,7 +201,7 @@ const Resume = () => {
                 interfaces.
               </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-webmd">
                 WebMD, NYC, January 2016 - October 2017
               </h4>
               <p>Built responsive video websites with Akamai Video Platform</p>
@@ -214,7 +217,7 @@ const Resume = () => {
               </p>
               <p>Created comprehensive products documentation on Confluence </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-federal-reserve-bank">
                 Federal Reserve Bank, NYC, November 2014 - August 2015
               </h4>
               <p>
@@ -228,7 +231,7 @@ const Resume = () => {
               </p>
               <p>Upgraded internal framework with Bootstrap 3 </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-integrative-nutrition">
                 Institute for Integrative Nutrition, New York, User Interface
                 Engineer, November 2013 - August 2014
               </h4>
@@ -246,7 +249,7 @@ const Resume = () => {
               </p>
               <p>Used GIT versioning system</p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-equinox">
                 Equinox , New York, User Interface developer , August 2010 -
                 October 2013
               </h4>
@@ -282,7 +285,7 @@ const Resume = () => {
                 devices
               </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-redcats-usa">
                 Redcats USA, New York UI developer , February 2008 - March
                 2010{" "}
               </h4>
@@ -304,7 +307,7 @@ const Resume = () => {
                 response time.{" "}
               </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-hertz">
                 {" "}
                 Hertz, Park Ridge, NJ, UI developer, June 2007 - January 2008
               </h4>
@@ -319,7 +322,7 @@ const Resume = () => {
                 achieve cross compatibility
               </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-freelance">
                 Freelance UI Developer (2006 - 2007)
               </h4>
 
@@ -337,7 +340,7 @@ const Resume = () => {
               </p>
               <p>Designed animated banners by utilizing Flash MX </p>
 
-              <h4 className="mar-tb-15">
+              <h4 className="mar-tb-15" id="experience-lehman-college">
                 Assistant, Lehman College Spring 2003
               </h4>
               <p>

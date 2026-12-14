@@ -46,8 +46,14 @@ const AboutThisPage = () => (
         </p>
       </li>
       <li>
+        <span className="list-title">5. Material UI</span>
+      </li>
+      <li>
+        <span className="list-title">6. Font Awesome Library</span>
+      </li>
+      <li>
         <span className="list-title">
-          5. Claude Code &amp; a spec-driven workflow
+          7. Claude Code &amp; a spec-driven workflow
         </span>
         <p>
           The latest updates to this site were built with Claude Code using a
@@ -69,11 +75,44 @@ const AboutThisPage = () => (
           changes directly on GitHub.
         </p>
       </li>
-      <li>
-        <span className="list-title">6. Material UI</span>
-      </li>
-      <li>
-        <span className="list-title">7. Font Awesome Library</span>
+
+      <li id="ask-assistant">
+        <span className="list-title">
+          8. &ldquo;Ask about my work&rdquo; &mdash; a grounded RAG assistant
+        </span>
+        <p>
+          The chat panel in the corner answers questions about my work. It is
+          retrieval-augmented, not a chatbot with my CV pasted into a prompt:
+          every answer is built from Markdown I wrote myself in{" "}
+          <code>_content/</code>, and it links back to the section it drew from.{" "}
+          <br />
+          <br />
+          Build time.
+          <br /> A script reads the markdown from /_content/ and cuts it at
+          headings, so each chunk is one coherent section like "Project X" or
+          "Role at Y." That's a better boundary than fixed-size windows, and it
+          also gives every chunk a natural link target. Each chunk is sent to
+          Voyage AI, which returns an embedding: a list of roughly a thousand
+          numbers representing what the text means. Texts about similar things
+          get similar lists. The chunks, their vectors, and the name of the
+          embedding model are saved into corpus.json, which is deployed with the
+          function. In effect, that file is the database.
+          <br />
+          Query time. <br />A question first passes the cost guards (App Check,
+          rate limits, length cap). Then it gets embedded by the same Voyage
+          model. This is why the function refuses to start on a model mismatch:
+          vectors from two different models live in unrelated coordinate
+          systems. Comparing them still produces numbers, but the numbers are
+          meaningless. <br />
+          <br />
+          Next, the function compares the question's vector to every chunk's
+          vector using cosine similarity. That measures the angle between two
+          vectors: pointing the same way scores near 1, unrelated scores near 0.
+          With a few dozen chunks, checking all of them is trivial, so there's
+          no need for the approximate-search indexes that vector databases exist
+          to provide.
+          <br />
+        </p>
       </li>
     </ul>
   </section>

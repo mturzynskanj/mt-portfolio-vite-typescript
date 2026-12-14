@@ -24,5 +24,15 @@ service cloud.firestore {
     	allow create;
     	allow update: if request.auth.uid == user
     }
+
+    // Rate-limit counters for the "Ask about my work" endpoint. Written only by
+    // the `ask` Cloud Function through the Admin SDK, which bypasses these
+    // rules entirely. Denied to every client: a visitor who could read these
+    // learns nothing useful, and one who could write them could lift the spend
+    // cap. Unmatched paths are denied by default, so this is as much
+    // documentation as enforcement.
+    match /askUsage/{counter} {
+      allow read, write: if false;
+    }
   }
 }
